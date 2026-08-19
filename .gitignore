@@ -16,3 +16,9 @@ venv/
 # Obsidian per-user state, but keep the shared vault config
 docs/.obsidian/workspace*
 docs/.obsidian/cache
+
+# Session capsules and anything else from the surrounding workspace. They live
+# outside this directory today; this is a belt against a future reorganisation
+# moving them in.
+capsules/
+**/capsule-*.md
