@@ -1,0 +1,18 @@
+# Recorded style faults are per-machine, per-session
+style-log.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Obsidian per-user state, but keep the shared vault config
+docs/.obsidian/workspace*
+docs/.obsidian/cache

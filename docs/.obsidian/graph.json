@@ -1,0 +1,14 @@
+{
+  "showTags": true,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "colorGroups": [
+    { "query": "hook", "color": { "a": 1, "rgb": 13148996 } },
+    { "query": "rule", "color": { "a": 1, "rgb": 5431378 } }
+  ],
+  "showArrow": true,
+  "nodeSizeMultiplier": 1.2,
+  "linkDistance": 250,
+  "scale": 1
+}
