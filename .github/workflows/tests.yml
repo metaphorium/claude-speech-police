@@ -1,0 +1,56 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.8", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Hooks compile
+        run: |
+          python -m py_compile hooks/speech_police.py
+          python -m py_compile hooks/session_guard.py
+          python -m py_compile hooks/tool_directive.py
+          python -m py_compile hooks/are_you_sure.py
+          python -m py_compile install.py
+
+      - name: Run the checks
+        run: python tests/run_tests.py
+
+      - name: Install into a scratch config, then verify
+        shell: bash
+        env:
+          CLAUDE_CONFIG_DIR: ${{ runner.temp }}/claude-config
+        run: |
+          python install.py
+          python install.py --verify
+
+      - name: Uninstall cleanly
+        shell: bash
+        env:
+          CLAUDE_CONFIG_DIR: ${{ runner.temp }}/claude-config
+        run: python install.py --uninstall
+
+      - name: No personal paths in tracked files
+        shell: bash
+        run: |
+          if git grep -nEi 'C:\\Users\\[A-Za-z]+ [A-Za-z]|/home/[a-z]+/\.claude/hooks' -- . ; then
+            echo "found a hard-coded personal path"
+            exit 1
+          fi
+          echo "clean"

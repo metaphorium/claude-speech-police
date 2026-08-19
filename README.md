@@ -1,5 +1,9 @@
 # Claude Speech Police
 
+[![tests](https://github.com/YOUR-USERNAME/claude-speech-police/actions/workflows/tests.yml/badge.svg)](https://github.com/YOUR-USERNAME/claude-speech-police/actions/workflows/tests.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![no dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](install.py)
+
 **Claude tells you it verified something. It didn't. You find out an hour later.**
 
 This is four small hooks that make that specific failure expensive for Claude
@@ -67,6 +71,9 @@ git clone https://github.com/YOUR-USERNAME/claude-speech-police
 cd claude-speech-police
 python install.py
 ```
+
+Forked it? `python scripts/set_owner.py your-username` rewrites the URLs and
+adds the remote.
 
 That copies four hooks into your Claude config directory, registers three hook
 events, and then verifies every file by hash and every registration by reading
