@@ -7,7 +7,7 @@ tags: [setup]
 Needs Python 3.8+ and Claude Code.
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/claude-speech-police
+git clone https://github.com/metaphorium/claude-speech-police
 cd claude-speech-police
 python install.py
 ```

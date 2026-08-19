@@ -1,6 +1,6 @@
 # Claude Speech Police
 
-[![tests](https://github.com/YOUR-USERNAME/claude-speech-police/actions/workflows/tests.yml/badge.svg)](https://github.com/YOUR-USERNAME/claude-speech-police/actions/workflows/tests.yml)
+[![tests](https://github.com/metaphorium/claude-speech-police/actions/workflows/tests.yml/badge.svg)](https://github.com/metaphorium/claude-speech-police/actions/workflows/tests.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![no dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](install.py)
 
@@ -67,7 +67,7 @@ counted quietly instead.
 Needs Python 3.8+ and Claude Code. Takes about a minute.
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/claude-speech-police
+git clone https://github.com/metaphorium/claude-speech-police
 cd claude-speech-police
 python install.py
 ```
